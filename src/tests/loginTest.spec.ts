@@ -2,6 +2,7 @@ import {test} from '@playwright/test'
 import LoginPage from '../pages/LoginPage';
 
 
+
 test.describe('OrangeHRM Login Tests', () => {
 
     let loginPage: LoginPage;
@@ -15,8 +16,8 @@ test.describe('OrangeHRM Login Tests', () => {
     test("should login successfully", async({ page }) =>{
 
         await loginPage.navToLoginPg();
-        await loginPage.fillUsername('Admin');
-        await loginPage.fillPassword('admin123');
+        await loginPage.fillUsername(process.env.userid!);
+        await loginPage.fillPassword(process.env.password!);
 
         // Click Login once and receive HomePage object
         const homePage = await loginPage.clickLoginButton();
